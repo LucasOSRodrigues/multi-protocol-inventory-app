@@ -1,0 +1,43 @@
+syntax = "proto3";
+
+package inventory;
+
+service InventoryService {
+  rpc ListItems (Empty) returns (ItemList);
+  rpc GetItem   (ItemRequest) returns (ItemReply);
+  rpc Purchase  (PurchaseRequest) returns (PurchaseReply);
+  rpc Cancel    (PurchaseRequest) returns (PurchaseReply);
+}
+
+message Empty {}
+
+message Item {
+  string name  = 1;
+  int32  stock = 2;
+}
+
+message ItemList {
+  repeated Item items = 1;
+}
+
+message ItemRequest {
+  string name = 1;
+}
+
+message ItemReply {
+  string name  = 1;
+  int32  stock = 2;
+  bool   found = 3;
+}
+
+message PurchaseRequest {
+  string item      = 1;
+  int32  quantity  = 2;
+  string client_id = 3;
+}
+
+message PurchaseReply {
+  bool   success   = 1;
+  string message   = 2;
+  int32  remaining = 3;
+}
