@@ -1,0 +1,9 @@
+services:
+  app:
+    build: .
+    image: usuario/bcc264-tp3:latest
+    container_name: tp3-app
+    ports:
+      - "8080:8080"   # REST + GraphQL + WebSocket
+      - "50051:50051" # gRPC
+    restart: unless-stopped
